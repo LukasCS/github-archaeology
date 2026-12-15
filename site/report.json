@@ -1,0 +1,1204 @@
+{
+ "engine": "duckdb",
+ "month": "202611",
+ "queries": {
+  "01_event_mix": {
+   "title": "How much of each kind of event, and how much of it comes from bot accounts.",
+   "seconds": 0.085,
+   "rows": [
+    {
+     "type": "PushEvent",
+     "events": 200276,
+     "bot_events": 14066,
+     "actors": 5853,
+     "repos": 1200
+    },
+    {
+     "type": "WatchEvent",
+     "events": 83365,
+     "bot_events": 0,
+     "actors": 5860,
+     "repos": 1200
+    },
+    {
+     "type": "PullRequestEvent",
+     "events": 76986,
+     "bot_events": 0,
+     "actors": 5420,
+     "repos": 1200
+    },
+    {
+     "type": "IssueCommentEvent",
+     "events": 65227,
+     "bot_events": 0,
+     "actors": 5585,
+     "repos": 1200
+    },
+    {
+     "type": "IssuesEvent",
+     "events": 56943,
+     "bot_events": 0,
+     "actors": 5318,
+     "repos": 1200
+    },
+    {
+     "type": "CreateEvent",
+     "events": 23257,
+     "bot_events": 0,
+     "actors": 4941,
+     "repos": 1200
+    },
+    {
+     "type": "ForkEvent",
+     "events": 18373,
+     "bot_events": 0,
+     "actors": 4729,
+     "repos": 1198
+    },
+    {
+     "type": "ReleaseEvent",
+     "events": 4712,
+     "bot_events": 0,
+     "actors": 2767,
+     "repos": 1027
+    }
+   ]
+  },
+  "02_push_clock": {
+   "title": "When people push code: commits by day of the week and hour (UTC). Bots are left out.",
+   "seconds": 0.053,
+   "rows": [
+    {
+     "weekday": 1,
+     "hour": 0,
+     "commits": 1582
+    },
+    {
+     "weekday": 1,
+     "hour": 1,
+     "commits": 1886
+    },
+    {
+     "weekday": 1,
+     "hour": 2,
+     "commits": 1863
+    },
+    {
+     "weekday": 1,
+     "hour": 3,
+     "commits": 2193
+    },
+    {
+     "weekday": 1,
+     "hour": 4,
+     "commits": 2308
+    },
+    {
+     "weekday": 1,
+     "hour": 5,
+     "commits": 2493
+    },
+    {
+     "weekday": 1,
+     "hour": 6,
+     "commits": 2760
+    },
+    {
+     "weekday": 1,
+     "hour": 7,
+     "commits": 2838
+    },
+    {
+     "weekday": 1,
+     "hour": 8,
+     "commits": 3049
+    },
+    {
+     "weekday": 1,
+     "hour": 9,
+     "commits": 3254
+    },
+    {
+     "weekday": 1,
+     "hour": 10,
+     "commits": 3501
+    },
+    {
+     "weekday": 1,
+     "hour": 11,
+     "commits": 3704
+    },
+    {
+     "weekday": 1,
+     "hour": 12,
+     "commits": 3643
+    },
+    {
+     "weekday": 1,
+     "hour": 13,
+     "commits": 3613
+    },
+    {
+     "weekday": 1,
+     "hour": 14,
+     "commits": 3629
+    },
+    {
+     "weekday": 1,
+     "hour": 15,
+     "commits": 3686
+    },
+    {
+     "weekday": 1,
+     "hour": 16,
+     "commits": 3507
+    },
+    {
+     "weekday": 1,
+     "hour": 17,
+     "commits": 3462
+    },
+    {
+     "weekday": 1,
+     "hour": 18,
+     "commits": 2984
+    },
+    {
+     "weekday": 1,
+     "hour": 19,
+     "commits": 2694
+    },
+    {
+     "weekday": 1,
+     "hour": 20,
+     "commits": 2474
+    },
+    {
+     "weekday": 1,
+     "hour": 21,
+     "commits": 2212
+    },
+    {
+     "weekday": 1,
+     "hour": 22,
+     "commits": 1980
+    },
+    {
+     "weekday": 1,
+     "hour": 23,
+     "commits": 1768
+    },
+    {
+     "weekday": 2,
+     "hour": 0,
+     "commits": 1844
+    },
+    {
+     "weekday": 2,
+     "hour": 1,
+     "commits": 1651
+    },
+    {
+     "weekday": 2,
+     "hour": 2,
+     "commits": 1921
+    },
+    {
+     "weekday": 2,
+     "hour": 3,
+     "commits": 2088
+    },
+    {
+     "weekday": 2,
+     "hour": 4,
+     "commits": 2311
+    },
+    {
+     "weekday": 2,
+     "hour": 5,
+     "commits": 2591
+    },
+    {
+     "weekday": 2,
+     "hour": 6,
+     "commits": 2615
+    },
+    {
+     "weekday": 2,
+     "hour": 7,
+     "commits": 2851
+    },
+    {
+     "weekday": 2,
+     "hour": 8,
+     "commits": 2870
+    },
+    {
+     "weekday": 2,
+     "hour": 9,
+     "commits": 3249
+    },
+    {
+     "weekday": 2,
+     "hour": 10,
+     "commits": 3261
+    },
+    {
+     "weekday": 2,
+     "hour": 11,
+     "commits": 3406
+    },
+    {
+     "weekday": 2,
+     "hour": 12,
+     "commits": 3738
+    },
+    {
+     "weekday": 2,
+     "hour": 13,
+     "commits": 3540
+    },
+    {
+     "weekday": 2,
+     "hour": 14,
+     "commits": 3629
+    },
+    {
+     "weekday": 2,
+     "hour": 15,
+     "commits": 3620
+    },
+    {
+     "weekday": 2,
+     "hour": 16,
+     "commits": 3560
+    },
+    {
+     "weekday": 2,
+     "hour": 17,
+     "commits": 3332
+    },
+    {
+     "weekday": 2,
+     "hour": 18,
+     "commits": 2973
+    },
+    {
+     "weekday": 2,
+     "hour": 19,
+     "commits": 2698
+    },
+    {
+     "weekday": 2,
+     "hour": 20,
+     "commits": 2433
+    },
+    {
+     "weekday": 2,
+     "hour": 21,
+     "commits": 2111
+    },
+    {
+     "weekday": 2,
+     "hour": 22,
+     "commits": 1851
+    },
+    {
+     "weekday": 2,
+     "hour": 23,
+     "commits": 1815
+    },
+    {
+     "weekday": 3,
+     "hour": 0,
+     "commits": 1497
+    },
+    {
+     "weekday": 3,
+     "hour": 1,
+     "commits": 1562
+    },
+    {
+     "weekday": 3,
+     "hour": 2,
+     "commits": 1620
+    },
+    {
+     "weekday": 3,
+     "hour": 3,
+     "commits": 1857
+    },
+    {
+     "weekday": 3,
+     "hour": 4,
+     "commits": 1853
+    },
+    {
+     "weekday": 3,
+     "hour": 5,
+     "commits": 2078
+    },
+    {
+     "weekday": 3,
+     "hour": 6,
+     "commits": 2495
+    },
+    {
+     "weekday": 3,
+     "hour": 7,
+     "commits": 2434
+    },
+    {
+     "weekday": 3,
+     "hour": 8,
+     "commits": 2734
+    },
+    {
+     "weekday": 3,
+     "hour": 9,
+     "commits": 2857
+    },
+    {
+     "weekday": 3,
+     "hour": 10,
+     "commits": 2789
+    },
+    {
+     "weekday": 3,
+     "hour": 11,
+     "commits": 2835
+    },
+    {
+     "weekday": 3,
+     "hour": 12,
+     "commits": 3055
+    },
+    {
+     "weekday": 3,
+     "hour": 13,
+     "commits": 3180
+    },
+    {
+     "weekday": 3,
+     "hour": 14,
+     "commits": 3232
+    },
+    {
+     "weekday": 3,
+     "hour": 15,
+     "commits": 3119
+    },
+    {
+     "weekday": 3,
+     "hour": 16,
+     "commits": 2833
+    },
+    {
+     "weekday": 3,
+     "hour": 17,
+     "commits": 2784
+    },
+    {
+     "weekday": 3,
+     "hour": 18,
+     "commits": 2544
+    },
+    {
+     "weekday": 3,
+     "hour": 19,
+     "commits": 2225
+    },
+    {
+     "weekday": 3,
+     "hour": 20,
+     "commits": 1958
+    },
+    {
+     "weekday": 3,
+     "hour": 21,
+     "commits": 1591
+    },
+    {
+     "weekday": 3,
+     "hour": 22,
+     "commits": 1603
+    },
+    {
+     "weekday": 3,
+     "hour": 23,
+     "commits": 1386
+    },
+    {
+     "weekday": 4,
+     "hour": 0,
+     "commits": 1392
+    },
+    {
+     "weekday": 4,
+     "hour": 1,
+     "commits": 1455
+    },
+    {
+     "weekday": 4,
+     "hour": 2,
+     "commits": 1615
+    },
+    {
+     "weekday": 4,
+     "hour": 3,
+     "commits": 1706
+    },
+    {
+     "weekday": 4,
+     "hour": 4,
+     "commits": 1802
+    },
+    {
+     "weekday": 4,
+     "hour": 5,
+     "commits": 1955
+    },
+    {
+     "weekday": 4,
+     "hour": 6,
+     "commits": 2273
+    },
+    {
+     "weekday": 4,
+     "hour": 7,
+     "commits": 2385
+    },
+    {
+     "weekday": 4,
+     "hour": 8,
+     "commits": 2508
+    },
+    {
+     "weekday": 4,
+     "hour": 9,
+     "commits": 2498
+    },
+    {
+     "weekday": 4,
+     "hour": 10,
+     "commits": 2712
+    },
+    {
+     "weekday": 4,
+     "hour": 11,
+     "commits": 2718
+    },
+    {
+     "weekday": 4,
+     "hour": 12,
+     "commits": 2869
+    },
+    {
+     "weekday": 4,
+     "hour": 13,
+     "commits": 2909
+    },
+    {
+     "weekday": 4,
+     "hour": 14,
+     "commits": 3046
+    },
+    {
+     "weekday": 4,
+     "hour": 15,
+     "commits": 3028
+    },
+    {
+     "weekday": 4,
+     "hour": 16,
+     "commits": 2712
+    },
+    {
+     "weekday": 4,
+     "hour": 17,
+     "commits": 2684
+    },
+    {
+     "weekday": 4,
+     "hour": 18,
+     "commits": 2323
+    },
+    {
+     "weekday": 4,
+     "hour": 19,
+     "commits": 2258
+    },
+    {
+     "weekday": 4,
+     "hour": 20,
+     "commits": 1833
+    },
+    {
+     "weekday": 4,
+     "hour": 21,
+     "commits": 1665
+    },
+    {
+     "weekday": 4,
+     "hour": 22,
+     "commits": 1353
+    },
+    {
+     "weekday": 4,
+     "hour": 23,
+     "commits": 1486
+    },
+    {
+     "weekday": 5,
+     "hour": 0,
+     "commits": 1388
+    },
+    {
+     "weekday": 5,
+     "hour": 1,
+     "commits": 1373
+    },
+    {
+     "weekday": 5,
+     "hour": 2,
+     "commits": 1529
+    },
+    {
+     "weekday": 5,
+     "hour": 3,
+     "commits": 1680
+    },
+    {
+     "weekday": 5,
+     "hour": 4,
+     "commits": 1901
+    },
+    {
+     "weekday": 5,
+     "hour": 5,
+     "commits": 1950
+    },
+    {
+     "weekday": 5,
+     "hour": 6,
+     "commits": 2181
+    },
+    {
+     "weekday": 5,
+     "hour": 7,
+     "commits": 2243
+    },
+    {
+     "weekday": 5,
+     "hour": 8,
+     "commits": 2466
+    },
+    {
+     "weekday": 5,
+     "hour": 9,
+     "commits": 2373
+    },
+    {
+     "weekday": 5,
+     "hour": 10,
+     "commits": 2921
+    },
+    {
+     "weekday": 5,
+     "hour": 11,
+     "commits": 2981
+    },
+    {
+     "weekday": 5,
+     "hour": 12,
+     "commits": 2885
+    },
+    {
+     "weekday": 5,
+     "hour": 13,
+     "commits": 2823
+    },
+    {
+     "weekday": 5,
+     "hour": 14,
+     "commits": 3036
+    },
+    {
+     "weekday": 5,
+     "hour": 15,
+     "commits": 3040
+    },
+    {
+     "weekday": 5,
+     "hour": 16,
+     "commits": 2898
+    },
+    {
+     "weekday": 5,
+     "hour": 17,
+     "commits": 2805
+    },
+    {
+     "weekday": 5,
+     "hour": 18,
+     "commits": 2488
+    },
+    {
+     "weekday": 5,
+     "hour": 19,
+     "commits": 2184
+    },
+    {
+     "weekday": 5,
+     "hour": 20,
+     "commits": 1802
+    },
+    {
+     "weekday": 5,
+     "hour": 21,
+     "commits": 1668
+    },
+    {
+     "weekday": 5,
+     "hour": 22,
+     "commits": 1497
+    },
+    {
+     "weekday": 5,
+     "hour": 23,
+     "commits": 1424
+    },
+    {
+     "weekday": 6,
+     "hour": 0,
+     "commits": 1415
+    },
+    {
+     "weekday": 6,
+     "hour": 1,
+     "commits": 1393
+    },
+    {
+     "weekday": 6,
+     "hour": 2,
+     "commits": 1403
+    },
+    {
+     "weekday": 6,
+     "hour": 3,
+     "commits": 1511
+    },
+    {
+     "weekday": 6,
+     "hour": 4,
+     "commits": 1693
+    },
+    {
+     "weekday": 6,
+     "hour": 5,
+     "commits": 2028
+    },
+    {
+     "weekday": 6,
+     "hour": 6,
+     "commits": 2037
+    },
+    {
+     "weekday": 6,
+     "hour": 7,
+     "commits": 2255
+    },
+    {
+     "weekday": 6,
+     "hour": 8,
+     "commits": 2379
+    },
+    {
+     "weekday": 6,
+     "hour": 9,
+     "commits": 2635
+    },
+    {
+     "weekday": 6,
+     "hour": 10,
+     "commits": 2639
+    },
+    {
+     "weekday": 6,
+     "hour": 11,
+     "commits": 2767
+    },
+    {
+     "weekday": 6,
+     "hour": 12,
+     "commits": 2898
+    },
+    {
+     "weekday": 6,
+     "hour": 13,
+     "commits": 2887
+    },
+    {
+     "weekday": 6,
+     "hour": 14,
+     "commits": 2959
+    },
+    {
+     "weekday": 6,
+     "hour": 15,
+     "commits": 2795
+    },
+    {
+     "weekday": 6,
+     "hour": 16,
+     "commits": 2850
+    },
+    {
+     "weekday": 6,
+     "hour": 17,
+     "commits": 2566
+    },
+    {
+     "weekday": 6,
+     "hour": 18,
+     "commits": 2442
+    },
+    {
+     "weekday": 6,
+     "hour": 19,
+     "commits": 2025
+    },
+    {
+     "weekday": 6,
+     "hour": 20,
+     "commits": 1974
+    },
+    {
+     "weekday": 6,
+     "hour": 21,
+     "commits": 1665
+    },
+    {
+     "weekday": 6,
+     "hour": 22,
+     "commits": 1598
+    },
+    {
+     "weekday": 6,
+     "hour": 23,
+     "commits": 1458
+    },
+    {
+     "weekday": 7,
+     "hour": 0,
+     "commits": 1396
+    },
+    {
+     "weekday": 7,
+     "hour": 1,
+     "commits": 1493
+    },
+    {
+     "weekday": 7,
+     "hour": 2,
+     "commits": 1603
+    },
+    {
+     "weekday": 7,
+     "hour": 3,
+     "commits": 1659
+    },
+    {
+     "weekday": 7,
+     "hour": 4,
+     "commits": 1904
+    },
+    {
+     "weekday": 7,
+     "hour": 5,
+     "commits": 2064
+    },
+    {
+     "weekday": 7,
+     "hour": 6,
+     "commits": 2227
+    },
+    {
+     "weekday": 7,
+     "hour": 7,
+     "commits": 2448
+    },
+    {
+     "weekday": 7,
+     "hour": 8,
+     "commits": 2567
+    },
+    {
+     "weekday": 7,
+     "hour": 9,
+     "commits": 2564
+    },
+    {
+     "weekday": 7,
+     "hour": 10,
+     "commits": 2710
+    },
+    {
+     "weekday": 7,
+     "hour": 11,
+     "commits": 3025
+    },
+    {
+     "weekday": 7,
+     "hour": 12,
+     "commits": 2961
+    },
+    {
+     "weekday": 7,
+     "hour": 13,
+     "commits": 3103
+    },
+    {
+     "weekday": 7,
+     "hour": 14,
+     "commits": 3017
+    },
+    {
+     "weekday": 7,
+     "hour": 15,
+     "commits": 3092
+    },
+    {
+     "weekday": 7,
+     "hour": 16,
+     "commits": 2889
+    },
+    {
+     "weekday": 7,
+     "hour": 17,
+     "commits": 2791
+    },
+    {
+     "weekday": 7,
+     "hour": 18,
+     "commits": 2415
+    },
+    {
+     "weekday": 7,
+     "hour": 19,
+     "commits": 2325
+    },
+    {
+     "weekday": 7,
+     "hour": 20,
+     "commits": 2106
+    },
+    {
+     "weekday": 7,
+     "hour": 21,
+     "commits": 1705
+    },
+    {
+     "weekday": 7,
+     "hour": 22,
+     "commits": 1564
+    },
+    {
+     "weekday": 7,
+     "hour": 23,
+     "commits": 1450
+    }
+   ]
+  },
+  "03_most_starred": {
+   "title": "The 20 repositories that got the most new stars this month.",
+   "seconds": 0.027,
+   "rows": [
+    {
+     "repo": "ryfi19/atlas-eko68",
+     "stars": 1031,
+     "people": 951
+    },
+    {
+     "repo": "luselfi81/loader-qui1",
+     "stars": 1011,
+     "people": 934
+    },
+    {
+     "repo": "patal1/quill-sel20",
+     "stars": 935,
+     "people": 869
+    },
+    {
+     "repo": "luryro60/ledger-dor14",
+     "stars": 921,
+     "people": 863
+    },
+    {
+     "repo": "doreko86/ledger-qui72",
+     "stars": 827,
+     "people": 766
+    },
+    {
+     "repo": "rynatal52/router-qui41",
+     "stars": 819,
+     "people": 764
+    },
+    {
+     "repo": "namivex54/atlas-ka57",
+     "stars": 787,
+     "people": 749
+    },
+    {
+     "repo": "midormi63/widget-lu68",
+     "stars": 772,
+     "people": 736
+    },
+    {
+     "repo": "kami52/quill-ba43",
+     "stars": 746,
+     "people": 694
+    },
+    {
+     "repo": "luba69/cache-tal91",
+     "stars": 742,
+     "people": 692
+    },
+    {
+     "repo": "talzenna97/forge-eko57",
+     "stars": 733,
+     "people": 687
+    },
+    {
+     "repo": "zenro77/ledger-vex54",
+     "stars": 676,
+     "people": 635
+    },
+    {
+     "repo": "talvex34/loader-tal88",
+     "stars": 665,
+     "people": 641
+    },
+    {
+     "repo": "ekobaka70/cache-na40",
+     "stars": 658,
+     "people": 620
+    },
+    {
+     "repo": "ekoumsel49/relay-mi53",
+     "stars": 612,
+     "people": 576
+    },
+    {
+     "repo": "firotal15/cache-dor94",
+     "stars": 595,
+     "people": 564
+    },
+    {
+     "repo": "ekoekory54/atlas-ka29",
+     "stars": 577,
+     "people": 542
+    },
+    {
+     "repo": "lulu92/router-ka29",
+     "stars": 557,
+     "people": 526
+    },
+    {
+     "repo": "miro47/parser-mi14",
+     "stars": 543,
+     "people": 510
+    },
+    {
+     "repo": "tortalvex20/sketch-mi67",
+     "stars": 526,
+     "people": 499
+    }
+   ]
+  },
+  "04_merge_time": {
+   "title": "How long merged pull requests waited, from opening to merge.",
+   "seconds": 0.027,
+   "rows": [
+    {
+     "waited": "under 1 hour",
+     "pull_requests": 676,
+     "average_hours": 0.65
+    },
+    {
+     "waited": "1 to 24 hours",
+     "pull_requests": 15322,
+     "average_hours": 9.28
+    },
+    {
+     "waited": "1 to 7 days",
+     "pull_requests": 7946,
+     "average_hours": 58.95
+    },
+    {
+     "waited": "over 7 days",
+     "pull_requests": 664,
+     "average_hours": 257.82
+    }
+   ]
+  },
+  "05_dug_up": {
+   "title": "Repositories that went silent for 14 days or more and then came back: the longest silence of each.",
+   "seconds": 0.061,
+   "rows": [
+    {
+     "repo": "quikaka46/loader-fi83",
+     "went_quiet": "2026-11-04T23:15:07",
+     "came_back": "2026-11-24T22:11:13",
+     "silent_days": 19.956
+    },
+    {
+     "repo": "zenkary81/atlas-vex76",
+     "went_quiet": "2026-11-03T20:29:08",
+     "came_back": "2026-11-23T07:11:21",
+     "silent_days": 19.446
+    },
+    {
+     "repo": "luro33/sketch-ka11",
+     "went_quiet": "2026-11-05T08:51:21",
+     "came_back": "2026-11-24T19:00:08",
+     "silent_days": 19.423
+    },
+    {
+     "repo": "karo22/widget-pa21",
+     "went_quiet": "2026-11-01T20:39:11",
+     "came_back": "2026-11-20T15:23:24",
+     "silent_days": 18.781
+    },
+    {
+     "repo": "toreko90/quill-pa33",
+     "went_quiet": "2026-11-02T21:56:40",
+     "came_back": "2026-11-21T01:43:54",
+     "silent_days": 18.158
+    },
+    {
+     "repo": "torrolu22/quill-mi39",
+     "went_quiet": "2026-11-04T17:14:03",
+     "came_back": "2026-11-21T23:57:36",
+     "silent_days": 17.28
+    },
+    {
+     "repo": "roseldor25/ledger-ry26",
+     "went_quiet": "2026-11-04T21:39:17",
+     "came_back": "2026-11-22T03:13:41",
+     "silent_days": 17.232
+    },
+    {
+     "repo": "rymi53/cache-na12",
+     "went_quiet": "2026-11-05T06:03:25",
+     "came_back": "2026-11-21T23:43:44",
+     "silent_days": 16.736
+    },
+    {
+     "repo": "rotal52/parser-ry14",
+     "went_quiet": "2026-11-05T12:48:28",
+     "came_back": "2026-11-21T23:18:31",
+     "silent_days": 16.438
+    },
+    {
+     "repo": "rovexqui50/parser-um3",
+     "went_quiet": "2026-11-05T20:03:31",
+     "came_back": "2026-11-22T04:17:49",
+     "silent_days": 16.343
+    },
+    {
+     "repo": "torna29/relay-tor35",
+     "went_quiet": "2026-11-01T21:51:58",
+     "came_back": "2026-11-18T05:33:40",
+     "silent_days": 16.321
+    },
+    {
+     "repo": "luekopa19/loader-tal31",
+     "went_quiet": "2026-11-02T04:23:29",
+     "came_back": "2026-11-18T01:29:24",
+     "silent_days": 15.879
+    }
+   ]
+  },
+  "06_commit_words": {
+   "title": "The first word of commit messages (fix, feat, docs ...), people and bots apart.",
+   "seconds": 0.615,
+   "rows": [
+    {
+     "first_word": "fix",
+     "by_people": 121679,
+     "by_bots": 0
+    },
+    {
+     "first_word": "feat",
+     "by_people": 88394,
+     "by_bots": 0
+    },
+    {
+     "first_word": "chore",
+     "by_people": 48448,
+     "by_bots": 14066
+    },
+    {
+     "first_word": "docs",
+     "by_people": 40138,
+     "by_bots": 0
+    },
+    {
+     "first_word": "refactor",
+     "by_people": 31989,
+     "by_bots": 0
+    },
+    {
+     "first_word": "test",
+     "by_people": 28233,
+     "by_bots": 0
+    },
+    {
+     "first_word": "update",
+     "by_people": 24046,
+     "by_bots": 0
+    },
+    {
+     "first_word": "wip",
+     "by_people": 20306,
+     "by_bots": 0
+    }
+   ]
+  },
+  "07_issue_close_time": {
+   "title": "Closed issues: how long they stayed open, for small and busy repositories.",
+   "seconds": 0.031,
+   "rows": [
+    {
+     "repositories": "busy (300+ events)",
+     "closed_issues": 15021,
+     "average_hours": 48.4,
+     "closed_within_a_day": 7062
+    },
+    {
+     "repositories": "smaller",
+     "closed_issues": 4811,
+     "average_hours": 84.6,
+     "closed_within_a_day": 992
+    }
+   ]
+  }
+ },
+ "label": "Made-up sample data: a month of invented GitHub users, repositories and events in the GH Archive layout. These numbers test the queries; they say nothing about real GitHub.",
+ "source": "made-up sample (ghdig/sample.py, 6,000 users, 1,200 repositories, seed 24)",
+ "loaded": {
+  "files": 720,
+  "events": 529139,
+  "load_seconds": 1.07
+ },
+ "sql": {
+  "01_event_mix": "-- How much of each kind of event, and how much of it comes from bot accounts.\nSELECT\n  type,\n  COUNT(*) AS events,\n  COUNTIF(ENDS_WITH(actor.login, '[bot]')) AS bot_events,\n  COUNT(DISTINCT actor.login) AS actors,\n  COUNT(DISTINCT repo.name) AS repos\nFROM `githubarchive.month.{month}`\nGROUP BY type\nORDER BY events DESC, type\n",
+  "02_push_clock": "-- When people push code: commits by day of the week and hour (UTC). Bots are left out.\nSELECT\n  EXTRACT(DAYOFWEEK FROM created_at) AS weekday,\n  EXTRACT(HOUR FROM created_at) AS hour,\n  SUM(CAST(JSON_EXTRACT_SCALAR(payload, '$.size') AS INT64)) AS commits\nFROM `githubarchive.month.{month}`\nWHERE type = 'PushEvent' AND NOT ENDS_WITH(actor.login, '[bot]')\nGROUP BY weekday, hour\nORDER BY weekday, hour\n",
+  "03_most_starred": "-- The 20 repositories that got the most new stars this month.\nSELECT\n  repo.name AS repo,\n  COUNT(*) AS stars,\n  COUNT(DISTINCT actor.login) AS people\nFROM `githubarchive.month.{month}`\nWHERE type = 'WatchEvent'\nGROUP BY repo\nORDER BY stars DESC, repo\nLIMIT 20\n",
+  "04_merge_time": "-- How long merged pull requests waited, from opening to merge.\nWITH merged AS (\n  SELECT\n    TIMESTAMP_DIFF(\n      PARSE_TIMESTAMP('%Y-%m-%dT%H:%M:%SZ', JSON_EXTRACT_SCALAR(payload, '$.pull_request.merged_at')),\n      PARSE_TIMESTAMP('%Y-%m-%dT%H:%M:%SZ', JSON_EXTRACT_SCALAR(payload, '$.pull_request.created_at')),\n      MINUTE) / 60 AS hours\n  FROM `githubarchive.month.{month}`\n  WHERE type = 'PullRequestEvent'\n    AND JSON_EXTRACT_SCALAR(payload, '$.action') = 'closed'\n    AND JSON_EXTRACT_SCALAR(payload, '$.pull_request.merged') = 'true'\n)\nSELECT\n  CASE\n    WHEN hours < 1 THEN 'under 1 hour'\n    WHEN hours < 24 THEN '1 to 24 hours'\n    WHEN hours < 168 THEN '1 to 7 days'\n    ELSE 'over 7 days'\n  END AS waited,\n  COUNT(*) AS pull_requests,\n  ROUND(AVG(hours), 2) AS average_hours\nFROM merged\nGROUP BY waited\nORDER BY MIN(hours)\n",
+  "05_dug_up": "-- Repositories that went silent for 14 days or more and then came back: the longest silence of each.\nWITH ordered AS (\n  SELECT\n    repo.name AS repo,\n    created_at,\n    LAG(created_at) OVER (PARTITION BY repo.name ORDER BY created_at) AS previous\n  FROM `githubarchive.month.{month}`\n),\ngaps AS (\n  SELECT repo, previous AS went_quiet, created_at AS came_back,\n         TIMESTAMP_DIFF(created_at, previous, SECOND) / 86400 AS silent_days\n  FROM ordered\n  WHERE previous IS NOT NULL\n)\nSELECT repo, went_quiet, came_back, ROUND(silent_days, 3) AS silent_days\nFROM gaps\nWHERE silent_days >= 14\nQUALIFY ROW_NUMBER() OVER (PARTITION BY repo ORDER BY silent_days DESC) = 1\nORDER BY silent_days DESC, repo\n",
+  "06_commit_words": "-- The first word of commit messages (fix, feat, docs ...), people and bots apart.\nSELECT\n  LOWER(REGEXP_EXTRACT(JSON_EXTRACT_SCALAR(commit, '$.message'), r'^([A-Za-z]+)')) AS first_word,\n  COUNTIF(NOT ENDS_WITH(actor.login, '[bot]')) AS by_people,\n  COUNTIF(ENDS_WITH(actor.login, '[bot]')) AS by_bots\nFROM `githubarchive.month.{month}`,\n  UNNEST(JSON_EXTRACT_ARRAY(payload, '$.commits')) AS commit\nWHERE type = 'PushEvent'\nGROUP BY first_word\nORDER BY by_people + by_bots DESC, first_word\n",
+  "07_issue_close_time": "-- Closed issues: how long they stayed open, for small and busy repositories.\nWITH busy AS (\n  SELECT repo.name AS repo, COUNT(*) >= 300 AS is_busy\n  FROM `githubarchive.month.{month}`\n  GROUP BY repo\n),\nclosed AS (\n  SELECT\n    repo.name AS repo,\n    TIMESTAMP_DIFF(\n      PARSE_TIMESTAMP('%Y-%m-%dT%H:%M:%SZ', JSON_EXTRACT_SCALAR(payload, '$.issue.closed_at')),\n      PARSE_TIMESTAMP('%Y-%m-%dT%H:%M:%SZ', JSON_EXTRACT_SCALAR(payload, '$.issue.created_at')),\n      MINUTE) / 60 AS hours\n  FROM `githubarchive.month.{month}`\n  WHERE type = 'IssuesEvent' AND JSON_EXTRACT_SCALAR(payload, '$.action') = 'closed'\n)\nSELECT\n  IF(b.is_busy, 'busy (300+ events)', 'smaller') AS repositories,\n  COUNT(*) AS closed_issues,\n  ROUND(AVG(c.hours), 1) AS average_hours,\n  COUNTIF(c.hours < 24) AS closed_within_a_day\nFROM closed AS c\nJOIN busy AS b USING (repo)\nGROUP BY repositories\nORDER BY repositories\n"
+ }
+}

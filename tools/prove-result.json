@@ -1,0 +1,36 @@
+{
+ "events": 529139,
+ "users": 6000,
+ "repositories": 1200,
+ "hourly_files": 720,
+ "gzip_mb": 47.8,
+ "loaded_events": 529139,
+ "load_seconds": 1.07,
+ "query_seconds": {
+  "01_event_mix": 0.085,
+  "02_push_clock": 0.053,
+  "03_most_starred": 0.027,
+  "04_merge_time": 0.027,
+  "05_dug_up": 0.061,
+  "06_commit_words": 0.615,
+  "07_issue_close_time": 0.031
+ },
+ "all_queries_seconds": 0.9,
+ "checks_passed": "8 of 8",
+ "checks": [
+  "event mix: 529,139 events in 8 types, every type count equal to the generator's",
+  "bot events (logins ending in [bot]): 14,066, equal to the generator's",
+  "most starred: the same 20 repositories with the same star counts",
+  "merge time: 24,608 merged pull requests, all 4 waiting-time groups equal",
+  "dug up: 12 repositories silent 14+ days and then active again, the same repositories and silent days as the generator; all 12 planted ones found",
+  "commit words: 417,299 commit messages unpacked from the JSON payload, all 8 first-word counts equal",
+  "push clock: 403,233 commits by people spread over 168 weekday-and-hour cells",
+  "issue close time: 19,832 closed issues, equal to the generator's"
+ ],
+ "planted_revived_found": "12 of 12",
+ "sample_seconds": 28.4,
+ "duckdb": "2.0.1",
+ "sqlglot": "30.40.0",
+ "python": "3.12.3",
+ "cores": 4
+}

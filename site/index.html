@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GitHub Archaeology</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>GitHub Archaeology</h1>
+  <p>Seven BigQuery SQL queries over one month of GitHub's public event stream, in the GH Archive table layout.</p>
+  <p id="label" class="label"></p>
+  <p id="meta" class="meta"></p>
+</header>
+<main>
+  <section><h2>What happened that month</h2><div id="mix"></div></section>
+  <section><h2>When people push code (UTC)</h2><p class="hint">Commits by people, by weekday and hour. Darker means more.</p><div id="clock"></div></section>
+  <section><h2>Most starred repositories</h2><div id="stars"></div></section>
+  <section><h2>Dug up: silent 14 days or more, then active again</h2><div id="dug"></div></section>
+  <section><h2>How long merged pull requests waited</h2><div id="merge"></div></section>
+  <section><h2>First word of commit messages</h2><div id="words"></div></section>
+  <section><h2>Issue close time: busy repositories against smaller ones</h2><div id="issues"></div></section>
+  <section><h2>The query behind "dug up"</h2><p class="hint">BigQuery SQL as written in sql/05_dug_up.sql. The same text runs on BigQuery, on the BigQuery emulator, and (after automatic translation) on DuckDB.</p><pre id="sql"></pre></section>
+</main>
+<footer>Source: <a href="https://github.com/LukasCS/github-archaeology">github.com/LukasCS/github-archaeology</a></footer>
+<script src="app.js"></script>
+</body>
+</html>
