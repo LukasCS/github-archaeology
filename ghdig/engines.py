@@ -30,15 +30,25 @@ def render(sql: str, month: str) -> str:
 class DuckDBEngine:
     name = "duckdb"
 
-    def __init__(self, hours: str, month: str):
+    def __init__(self, hours: str, month: str, db: str | None = None, memory_limit: str | None = None):
         import duckdb
         self.duckdb = duckdb
         self.con = duckdb.connect()
+        if memory_limit:
+            self.con.execute(f"SET memory_limit = '{memory_limit}'")
         files = sorted(glob.glob(os.path.join(hours, "*.json.gz")))
         if not files:
             raise SystemExit(f"no hourly files (*.json.gz) in {hours}")
         self.files = len(files)
-        self.con.execute("ATTACH ':memory:' AS githubarchive")
+        # Real hours hold about 200,000 events each and take about 0.7 GB of memory per hour in an in-memory table,
+        # so a few days of real files go into a compressed database file instead (--db).
+        if db:
+            for p in (db, db + ".wal"):
+                if os.path.exists(p):
+                    os.remove(p)
+            self.con.execute("ATTACH ? AS githubarchive", [db])
+        else:
+            self.con.execute("ATTACH ':memory:' AS githubarchive")
         self.con.execute("CREATE SCHEMA githubarchive.month")
         cols = "{" + ", ".join(f"'{k}': '{v}'" for k, v in COLUMNS.items()) + "}"
         # Same columns as the githubarchive BigQuery tables; payload stays a JSON string there too.

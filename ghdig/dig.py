@@ -27,8 +27,9 @@ def plain(v):
 
 
 def dig(engine, month: str, folder: Path = ROOT / "sql") -> dict:
-    out = {"engine": engine.name, "month": month, "queries": {}}
+    out = {"engine": engine.name, "month": month, "queries": {}, "sql": {}}
     for f in sql_files(folder):
+        out["sql"][f.stem] = f.read_text()  # the page shows the query as written
         sql = render(f.read_text(), month)
         t0 = time.perf_counter()
         rows = engine.query(sql)
@@ -45,12 +46,14 @@ def main() -> int:
     ap.add_argument("--project", default="test")
     ap.add_argument("--endpoint", default="http://localhost:9050")
     ap.add_argument("--max-gb", type=float, default=0.0, help="real BigQuery only: the most data a query may read")
+    ap.add_argument("--db", help="duckdb only: keep the table in this database file instead of memory (for real data)")
+    ap.add_argument("--memory-limit", help="duckdb only: e.g. 16GB")
     ap.add_argument("--label", default="")
     ap.add_argument("--out", default="site/report.json")
     a = ap.parse_args()
     t0 = time.perf_counter()
     if a.engine == "duckdb":
-        eng = DuckDBEngine(a.hours, a.month)
+        eng = DuckDBEngine(a.hours, a.month, db=a.db, memory_limit=a.memory_limit)
         loaded = {"files": eng.files, "events": eng.rows, "load_seconds": round(time.perf_counter() - t0, 2)}
     elif a.engine == "emulator":
         eng = BigQueryEngine(a.project, endpoint=a.endpoint, hours=a.hours, month=a.month)
