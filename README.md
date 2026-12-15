@@ -5,20 +5,20 @@ kinds of events happen, when people push code, which repositories collect the mo
 requests waited, which repositories went silent for weeks and then came back, what commit messages start with,
 and whether busy repositories close issues faster.
 
-> **Tested only on made-up sample data.** GH Archive's download site (data.gharchive.org) and the BigQuery
-> emulator's container image could not be reached where this was built. So the queries ran against a local
-> stand-in, DuckDB, on a month of invented events in the GH Archive file layout made by `ghdig/sample.py`. Every
-> number in this README is about those invented events: it shows the queries and the loader work, and says nothing
-> about real GitHub. The real-data runs are one command each (see "Run it on real data").
+> **Real data: two days, not a month.** The report page shows the real GH Archive files for 10 and 11 September
+> 2024: all 48 hourly files, 5.05 GB gzipped, 9,925,745 events. A whole month was not read. The tests and
+> `tools/see_it_run.py` still use an invented month from `ghdig/sample.py`, because its true counts are known.
 
-**Stand-in:** the queries ran on DuckDB 2.0.1 instead of BigQuery or the BigQuery emulator. The SQL files are
-BigQuery Standard SQL and are not edited for DuckDB: `ghdig/engines.py` translates each one with sqlglot at run
-time. On the emulator or on BigQuery the same files run as written; only the engine and endpoint change.
+**Stand-in:** the queries ran on DuckDB 2.0.1 on a laptop, not on BigQuery and not on the BigQuery emulator.
+The SQL files are BigQuery Standard SQL and are not edited for DuckDB: `ghdig/engines.py` translates each one with
+sqlglot at run time. On the emulator or on BigQuery the same files run as written; only the engine and endpoint
+change.
 
-**See it:** `site/` is the report page. It reads `site/report.json`; the one in the repository is from the larger
-sample (529,139 invented events) and says so at the top of the page.
+**See it:** https://lukascs.github.io/github-archaeology/ is the report page. It reads `site/report.json`, written
+by `python -m ghdig.dig` from the two real days. The pictures in `shots/` are screenshots of that page in
+headless Chrome.
 
-![Repositories that went silent 14 days or more and came back, found in the sample](shots/3-dug-up.png)
+![The 20 repositories starred most on 10 and 11 September 2024, from real GH Archive files](shots/6-most-starred.png)
 
 ## What it does
 
@@ -43,7 +43,7 @@ sample (529,139 invented events) and says so at the top of the page.
 | `03_most_starred.sql` | the 20 repositories starred most that month |
 | `04_merge_time.sql` | merged pull requests by time from opening to merge |
 | `05_dug_up.sql` | repositories silent 14 days or more, then active again |
-| `06_commit_words.sql` | first word of every commit message, people against bots |
+| `06_commit_words.sql` | the 25 most common first words of commit messages, people against bots |
 | `07_issue_close_time.sql` | issue close time in busy repositories (300+ events) against smaller ones |
 
 ## Check it yourself
@@ -56,7 +56,8 @@ python tools/prove.py           # about 30 seconds; re-measures the numbers belo
 ```
 
 `see_it_run.py` makes 112,159 invented events, loads them, runs all 7 queries and compares each result with the
-generator's counts. Its last run (Python 3.12.3, 4 cores):
+generator's counts. Its last run (laptop below, native Windows, Python 3.13.15; full output in
+`shots/see_it_run.txt`):
 
 ```
 PASS  loaded 112,159 events from 720 hourly files into githubarchive.month.202611 with the BigQuery table's 8 columns
@@ -71,38 +72,64 @@ PASS  push clock: 85,758 commits by people spread over 168 weekday-and-hour cell
 PASS  issue close time: 4,099 closed issues, equal to the generator's
 PASS  the report page script fills all 10 parts of the page from report.json (Node, no browser)
 
-11 of 11 checks passed in 7 s
+11 of 11 checks passed in 8 s
 ```
 
-## Measured on the larger sample
+## Measured on real GH Archive files: 10 and 11 September 2024
 
-From `python tools/prove.py` (result in `tools/prove-result.json`), DuckDB 2.0.1, sqlglot 30.40.0, Python 3.12.3,
-4 cores. All of it is invented data.
+Laptop: Intel Core Ultra 9 275HX (24 cores), 64 GB of memory, Windows 11, Python 3.13.15, DuckDB 2.0.1,
+sqlglot 30.40.0, run natively (no container).
+
+```
+# 48 files, https://data.gharchive.org/2024-09-10-0.json.gz ... 2024-09-11-23.json.gz, into data/202409
+python -m ghdig.dig --hours data/202409 --month 202409 --db data/202409.duckdb --memory-limit 16GB \
+  --label "Real data: GH Archive, 10 and 11 September 2024, all 48 hourly files (UTC), 5.05 GB gzipped." \
+  --out site/report.json
+python tools/check_real.py --hours data/202409 --report site/report.json
+```
+
+| | |
+|---|---:|
+| Hourly files / size gzipped | 48 / 5,054,120,371 bytes |
+| Events loaded | 9,925,745 |
+| Load into the table | 95.3 s |
+| All 7 queries | 365 s together (the slowest, unpacking every commit message from JSON, 205.0 s) |
+| Whole run | 460.7 s |
+| Checks against a recount without SQL (`tools/check_real.py`: events, events by type, bot events, distinct actors and repositories by type, top 20 starred) | 6 of 6 equal |
+
+The table is kept in a DuckDB file (`--db`) because real hours take about 0.7 GB of memory each in an in-memory
+table; the file for the two days was 35.7 GB. Some of what the two days show: 6,021,482 of the events are pushes,
+and 1,842,421 of those come from accounts whose login ends in `[bot]`; the most starred repository was
+RSSNext/Follow (2,004 stars from 1,979 people); 141,578 merged pull requests waited under an hour. Things to read
+with care: "dug up" finds nothing, because two days cannot hold a 14-day silence; the issue close times include
+issues opened long before these two days; and 1,117,737 commit messages start with no letter (an emoji, a digit,
+a bracket) or have no message, so they have no first word.
+
+## Measured on the larger invented sample
+
+From `python tools/prove.py` (result in `tools/prove-result.json`), same laptop, native Windows. All of it is
+invented data.
 
 | | |
 |---|---|
 | Events | 529,139 by 6,000 invented users in 1,200 invented repositories |
 | Files | 720 hourly files, 47.8 MB gzipped |
-| Load into the table | 1.07 s |
-| All 7 queries | 0.9 s together (the slowest, unpacking 417,299 commit messages from JSON, 0.615 s) |
+| Load into the table | 1.34 s |
+| All 7 queries | 0.77 s together (the slowest, unpacking 417,299 commit messages from JSON, 0.414 s) |
 | Checks against the generator's counts | 8 of 8 equal |
 | Planted silent repositories found | 12 of 12 |
-| Making the sample | 28.4 s |
+| Making the sample | 35.2 s |
 
 These times are for a laptop-sized sample on DuckDB. They say nothing about how BigQuery performs on a real
 month, which is far larger.
 
 ## Run it on real data
 
-These have **not been run yet**. They need a machine that can reach GH Archive or Google Cloud.
+**Local, free, on real hourly files (run, see above).** Download some hours of a month from GH Archive into one
+folder, then run `python -m ghdig.dig` with `--db` as above. Two days were 5.05 GB gzipped, so a whole month at
+that rate would be roughly 75 GB.
 
-**Local, free, on real hourly files.** Download some hours of a month from GH Archive into one folder, then:
-
-```
-python -m ghdig.dig --hours data/202409 --month 202409 --label "GH Archive, part of September 2024"
-```
-
-A whole month of hourly files is many gigabytes; a few days is enough to try it.
+The two commands below have **not been run**.
 
 **BigQuery emulator, same SQL as written.** Start `ghcr.io/goccy/bigquery-emulator` with a project named `test`,
 then:
@@ -132,10 +159,10 @@ dropped. The invented sample keeps the older, fuller payloads.
 
 ## Not run yet
 
-- Real GH Archive files, the BigQuery emulator and real BigQuery: none could be reached where this was built.
-- The GitHub Actions workflows (`tests`, `pages`): written, not run on GitHub.
-- The report page in a browser: its script was run in Node against the real `report.json`; the pictures in
-  `shots/` were drawn with matplotlib from the same outputs, not taken from a browser.
+- **Real BigQuery.** It costs money and needs a Google Cloud project; not run. The runner refuses to read
+  anything until `--max-gb` is set, and stops at the dry run above that limit.
+- **The BigQuery emulator** (`--engine emulator`): written, not run.
+- **A whole month of real files.** Only two days (48 hourly files) were read, so "dug up" has nothing to find.
 
 ## Files
 
@@ -144,11 +171,13 @@ dropped. The invented sample keeps the older, fuller payloads.
 - `ghdig/dig.py` runs every query, writes the report
 - `ghdig/check.py` compares results with the true counts
 - `sql/` the seven BigQuery SQL queries
-- `tools/see_it_run.py`, `tools/prove.py`, `tools/shots.py`
+- `tools/see_it_run.py`, `tools/prove.py`, `tools/browser_shots.py` (headless Chrome screenshots of the page)
+- `tools/check_real.py` recounts real hourly files without SQL and compares them with the report
 - `tests/` 6 tests: repeatable sample, every query on the archive table, loader columns, all planted results found,
   real BigQuery stops at the dry-run limit, emulator table path
 - `site/` report page
 
 ## Licence
 
-MIT. The sample data is invented by `ghdig/sample.py`; no real GitHub data is in this repository.
+MIT. The sample data is invented by `ghdig/sample.py`. The real hourly files are not in this repository; the
+report page holds only counts from them and the names of the 20 most starred repositories.
