@@ -1,0 +1,2 @@
+# Only for --engine emulator or --engine bigquery. Not installed or run where this was built.
+google-cloud-bigquery
