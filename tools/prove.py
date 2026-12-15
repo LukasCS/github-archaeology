@@ -1,8 +1,9 @@
 """Re-measure the README numbers: make the larger sample, run all queries on DuckDB, compare with the truth.
 
-    python tools/prove.py          # about 1 minute; writes tools/prove-result.json and site/report.json
+    python tools/prove.py          # about 1 minute; writes tools/prove-result.json and work/sample-report.json
 
-Every number it gives is about made-up events. On real GH Archive data, see "Run it on real data" in the README.
+Every number it gives is about made-up events. The page (site/report.json) shows real GH Archive data and is left
+alone; for real data see "Run it on real data" in the README.
 """
 from __future__ import annotations
 
@@ -43,7 +44,7 @@ def main() -> int:
     rep.update(label=LABEL, source="made-up sample (ghdig/sample.py, 6,000 users, 1,200 repositories, seed 24)",
                loaded={"files": eng.files, "events": eng.rows, "load_seconds": load_s},
                sql={f: open(ROOT / "sql" / f"{f}.sql").read() for f in rep["queries"]})
-    (ROOT / "site" / "report.json").write_text(json.dumps(rep, indent=1))
+    (ROOT / "work" / "sample-report.json").write_text(json.dumps(rep, indent=1))
     checks = compare(rep, truth)
     out = {
         "events": truth["events"], "users": truth["users"], "repositories": truth["repos"], "hourly_files": truth["files"],
