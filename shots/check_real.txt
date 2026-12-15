@@ -1,0 +1,7 @@
+read 9,925,745 events from 48 hourly files in 42.5 s, without SQL
+PASS  events loaded into the table: 9,925,745, counted here: 9,925,745
+PASS  events by type: 15 types equal
+PASS  bot events by type equal (2,550,871 in all)
+PASS  distinct actors by type equal
+PASS  distinct repositories by type equal
+PASS  top 20 starred repositories, stars and people equal (first: RSSNext/Follow, 2,004 stars)
