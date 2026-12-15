@@ -8,3 +8,4 @@ FROM `githubarchive.month.{month}`,
 WHERE type = 'PushEvent'
 GROUP BY first_word
 ORDER BY by_people + by_bots DESC, first_word
+LIMIT 25
