@@ -48,6 +48,10 @@ function render(d) {
     { t: "Repository", k: "repo" }, { t: "Last event before", f: (r) => esc(String(r.went_quiet).slice(0, 16).replace("T", " ")) },
     { t: "First event after", f: (r) => esc(String(r.came_back).slice(0, 16).replace("T", " ")) },
     { t: "Silent days", n: 1, f: (r) => r.silent_days.toFixed(1) }]);
+  if (!q("05_dug_up").length) {
+    document.getElementById("dug").innerHTML += `<p class="hint">None found. The ${fmt(l.files || 0)} hourly files read ` +
+      `cover ${fmt(Math.round((l.files || 0) / 24))} days, too short for a silence of 14 days.</p>`;
+  }
 
   const m = q("04_merge_time");
   const mMax = Math.max(...m.map((r) => r.pull_requests));
@@ -58,7 +62,7 @@ function render(d) {
   const w = q("06_commit_words");
   const wMax = Math.max(...w.map((r) => r.by_people + r.by_bots));
   document.getElementById("words").innerHTML = table(w, [
-    { t: "First word", k: "first_word" }, { t: "Commits", n: 1, f: (r) => bar(r.by_people + r.by_bots, wMax) },
+    { t: "First word", f: (r) => (r.first_word == null ? "(starts with no letter)" : esc(r.first_word)) }, { t: "Commits", n: 1, f: (r) => bar(r.by_people + r.by_bots, wMax) },
     { t: "Of those by bots", n: 1, f: (r) => fmt(r.by_bots) }]);
 
   document.getElementById("issues").innerHTML = table(q("07_issue_close_time"), [
