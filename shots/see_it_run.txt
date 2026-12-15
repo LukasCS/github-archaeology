@@ -1,0 +1,14 @@
+made 112,159 events by 1,500 invented users in 300 invented repositories, 720 hourly files
+PASS  loaded 112,159 events from 720 hourly files into githubarchive.month.202611 with the BigQuery table's 8 columns
+PASS  all 7 queries are BigQuery SQL on `githubarchive.month.{month}` and translate to DuckDB
+PASS  event mix: 112,159 events in 8 types, every type count equal to the generator's
+PASS  bot events (logins ending in [bot]): 3,580, equal to the generator's
+PASS  most starred: the same 20 repositories with the same star counts
+PASS  merge time: 5,140 merged pull requests, all 4 waiting-time groups equal
+PASS  dug up: 12 repositories silent 14+ days and then active again, the same repositories and silent days as the generator; all 12 planted ones found
+PASS  commit words: 89,338 commit messages unpacked from the JSON payload, all 8 first-word counts equal
+PASS  push clock: 85,758 commits by people spread over 168 weekday-and-hour cells
+PASS  issue close time: 4,099 closed issues, equal to the generator's
+PASS  the report page script fills all 10 parts of the page from report.json (Node, no browser)
+
+11 of 11 checks passed in 7 s
