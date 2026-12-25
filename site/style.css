@@ -10,3 +10,4 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
 .clock{display:grid;grid-template-columns:40px repeat(24,1fr);gap:2px;font-size:11px}
 .clock div{height:18px}.clock .c{border-radius:2px}
 pre{background:#11151c;color:#e7ecf3;padding:12px;border-radius:6px;overflow:auto;font-size:13px}
+@media (max-width: 640px) { table { display: block; overflow-x: auto; } }
